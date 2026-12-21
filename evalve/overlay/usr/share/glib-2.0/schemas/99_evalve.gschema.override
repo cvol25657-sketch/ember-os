@@ -13,3 +13,5 @@ lock-enabled=false
 [org.cinnamon.settings-daemon.plugins.power]
 sleep-display-ac=0
 sleep-inactive-ac-timeout=0
+[org.cinnamon]
+favorite-apps=['firefox.desktop', 'org.gnome.Software.desktop', 'nemo.desktop', 'gnome-terminal.desktop', 'virt-manager.desktop']

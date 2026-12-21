@@ -55,10 +55,12 @@ sh_ apt-get -y install \
   grub-pc-bin grub-efi-amd64-bin grub2-common efibootmgr \
   fonts-noto-core fonts-noto-color-emoji fonts-hack curl nano git htop \
   virt-manager qemu-system-x86 qemu-utils libvirt-daemon-system libvirt-clients ovmf dnsmasq-base \
-  vlc gimp transmission-gtk libreoffice-writer libreoffice-calc libreoffice-gtk3
+  flatpak gnome-software gnome-software-plugin-flatpak \
+  vlc transmission-gtk libreoffice-writer libreoffice-calc libreoffice-gtk3
 
 # --- Mint extras: nice to have, skipped if unavailable ---
-try mint-themes mint-y-icons mint-artwork mintinstall mintupdate mintsources xviewer pix
+try mint-themes mint-y-icons mint-artwork mintupdate mintsources xviewer pix \
+  rhythmbox gnome-disk-utility timeshift keepassxc simple-scan drawing gnome-font-viewer baobab
 
 # --- Firefox: a real .deb (Ubuntu's is a snap, which cannot work in a live ISO) ---
 if ! sh_ apt-get -y install firefox || [ ! -x "$ROOT/usr/bin/firefox" ]; then

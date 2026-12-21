@@ -29,3 +29,15 @@ if [ -f /usr/share/applications/virt-manager.desktop ]; then
 fi
 install -D -m755 /usr/share/applications/evalve-install.desktop /etc/skel/Desktop/evalve-install.desktop
 find /usr/share/locale -mindepth 1 -maxdepth 1 -type d ! -name 'en*' -exec rm -rf {} +
+
+# --- Evalve Store: GNOME Software with Flathub ---
+flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || echo "WARNING: could not add Flathub"
+flatpak update --system --appstream -y || echo "WARNING: could not fetch store catalog"
+if [ -f /usr/share/applications/org.gnome.Software.desktop ]; then
+  sed -i 's/^Name=Software$/Name=Evalve Store/; s/^Name=Software Center$/Name=Evalve Store/' /usr/share/applications/org.gnome.Software.desktop
+  grep -q '^Name=Evalve Store' /usr/share/applications/org.gnome.Software.desktop || sed -i '0,/^Name=.*/s//Name=Evalve Store/' /usr/share/applications/org.gnome.Software.desktop
+  install -D -m755 /usr/share/applications/org.gnome.Software.desktop /etc/skel/Desktop/org.gnome.Software.desktop
+fi
+[ -f /usr/share/applications/mintinstall.desktop ] && echo 'NoDisplay=true' >> /usr/share/applications/mintinstall.desktop || true
+# firmware for server network cards and phone chips that PCs do not use (keeps the ISO under 2 GB)
+for d in netronome mellanox liquidio cavium qed bnx2x bnx2 cxgb4 myri10ge qcom; do rm -rf /lib/firmware/$d /usr/lib/firmware/$d; done
