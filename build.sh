@@ -58,7 +58,7 @@ set default=0
 set timeout=5
 insmod all_video
 menuentry "Ember OS 1.0 (live)" {
-  linux /casper/vmlinuz boot=casper quiet ---
+  linux /casper/vmlinuz boot=casper ---
   initrd /casper/initrd
 }
 menuentry "Ember OS 1.0 (safe graphics)" {
