@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+cat > /etc/os-release <<R
+PRETTY_NAME="Aqua OS 1.0"
+NAME="Aqua OS"
+VERSION_ID="1.0"
+VERSION="1.0 (Ripple)"
+VERSION_CODENAME=trixie
+ID=aqua
+ID_LIKE=debian
+LOGO=aqua-os
+R
+echo aqua > /etc/hostname
+printf 'Aqua OS 1.0 \\n \\l\n\n' > /etc/issue
+sed -i 's/^# *en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen
+locale-gen
+update-locale LANG=en_US.UTF-8
+systemctl enable NetworkManager sddm
+systemctl set-default graphical.target
+printf '[Theme]\nCurrent=breeze\n' > /etc/sddm.conf.d/10-aqua.conf
+printf '[General]\nbackground=/usr/share/wallpapers/OceanGlass/contents/images/1920x1080.png\ntype=image\n' > /usr/share/sddm/themes/breeze/theme.conf.user
+install -D -m755 /usr/share/applications/aqua-install.desktop /etc/skel/Desktop/aqua-install.desktop

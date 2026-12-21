@@ -1,0 +1,2 @@
+#!/bin/sh
+if kreadconfig6 --file kdeglobals --group General --key ColorScheme | grep -q Dark; then plasma-apply-colorscheme AquaLight; else plasma-apply-colorscheme AquaDark; fi

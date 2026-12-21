@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [build.sh, "overlay/**", .github/workflows/iso.yml]
+    paths: [build.sh, "overlay/**", "shared/**", .github/workflows/iso.yml]
 permissions:
   contents: write
 jobs:
@@ -17,7 +17,7 @@ jobs:
       - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin grub-common mtools
+          sudo apt-get install -y debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin grub-common mtools ffmpeg python3-numpy python3-pil fonts-dejavu-core
       - name: Build the ISO
         run: sudo bash build.sh
       - name: Publish the release

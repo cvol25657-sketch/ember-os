@@ -1,0 +1,38 @@
+name: Build Aqua OS ISO
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["aqua/**", "shared/**", "test/**", .github/workflows/aqua.yml]
+permissions:
+  contents: write
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y debootstrap debian-archive-keyring squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin grub-common mtools ffmpeg python3-numpy python3-pil fonts-dejavu-core qemu-system-x86 qemu-utils
+      - name: Build the ISO
+        run: sudo bash aqua/build.sh
+      - name: Boot test
+        continue-on-error: true
+        run: sudo timeout 900 python3 test/boot.py /var/tmp/aqua-build/aqua-os-1.0-amd64.iso /tmp/shots
+      - name: Save screenshots
+        continue-on-error: true
+        run: |
+          cd /tmp/shots && sudo chown -R "$USER" . && git init -q -b ci-shots && git add . && git -c user.name=ci -c user.email=ci@localhost commit -qm "Screenshots, Aqua build ${{ github.run_number }}"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-shots:ci-shots-aqua
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /var/tmp/aqua-build
+          gh release create "aqua-v1.0-build${{ github.run_number }}" aqua-os-1.0-amd64.iso aqua-os-1.0-amd64.iso.sha256 \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Aqua OS 1.0 (build ${{ github.run_number }})" \
+            --notes "Click aqua-os-1.0-amd64.iso under Assets to download."

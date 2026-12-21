@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install Aqua OS
+Exec=sudo -E calamares
+Icon=aqua-os
+Terminal=false
+Categories=System;

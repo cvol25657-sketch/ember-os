@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Watch Intro Movie
+Comment=Replay the welcome movie
+Exec=/usr/local/bin/os-intro
+Icon=applications-multimedia
+Categories=Settings;System;
+X-KDE-System-Settings-Parent-Category=personalization
+X-KDE-Weight=1

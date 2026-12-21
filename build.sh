@@ -37,6 +37,7 @@ chroot "$ROOT" apt-get -y install \
   fonts-noto-core fonts-noto-color-emoji fonts-hack curl nano git htop
 
 cp -a --no-preserve=ownership "$HERE/overlay/." "$ROOT/"
+. "$HERE/shared/add.sh"; add_shared "$ROOT" ember
 chroot "$ROOT" /usr/local/sbin/ember-setup
 
 chroot "$ROOT" update-initramfs -u

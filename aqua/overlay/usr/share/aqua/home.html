@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>Aqua Home</title>
+<style>
+html,body{margin:0;height:100%;font:16px system-ui,sans-serif;background:url("file:///usr/share/wallpapers/AeroMeadow/contents/images/1920x1080.png") center/cover fixed;color:#063353}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+h1{font-size:64px;margin:0;color:#fff;text-shadow:0 2px 14px #05406b}
+form{width:min(620px,86vw)}input{width:100%;box-sizing:border-box;font-size:20px;padding:16px 26px;border-radius:40px;border:1px solid #fff;background:linear-gradient(#fffffff2,#e2f6ffd9);box-shadow:0 8px 30px #04456f66,inset 0 2px 6px #8fd2f5;outline:none}
+nav{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+a{position:relative;overflow:hidden;width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;font-weight:700;text-shadow:0 1px 4px #023;background:radial-gradient(circle at 50% 80%,#aef6ff,#1b9fe6 55%,#075a9c);box-shadow:0 12px 26px #022a4877,inset 0 0 14px #fff8;transition:transform .2s}
+a:hover{transform:scale(1.08)}a::before{content:"";position:absolute;top:5%;left:16%;width:68%;height:40%;border-radius:50%;background:linear-gradient(#ffffffee,#ffffff11)}
+a span{position:relative;pointer-events:none}a canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+<main><h1>Aqua</h1>
+<form action="https://duckduckgo.com/"><input name="q" placeholder="Search the web" autofocus></form>
+<nav><a href="https://www.wikipedia.org"><span>Wikipedia</span></a><a href="https://www.youtube.com"><span>YouTube</span></a><a href="https://github.com"><span>GitHub</span></a><a href="https://www.openstreetmap.org"><span>Maps</span></a></nav></main>
+<script>
+const N=64;
+for(const a of document.querySelectorAll("a")){
+  const c=document.createElement("canvas");c.width=c.height=N;a.append(c);const g=c.getContext("2d");
+  let u=new Float32Array(N*N),p=new Float32Array(N*N),life=0;
+  function run(){
+    for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;p[i]=((u[i-1]+u[i+1]+u[i-N]+u[i+N])/2-p[i])*.965}
+    [u,p]=[p,u];const im=g.createImageData(N,N);
+    for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x,s=(u[i+1]-u[i-1])+(u[i+N]-u[i-N]),o=i*4,v=s<0?255:0;im.data[o]=v;im.data[o+1]=v?255:40;im.data[o+2]=v?255:90;im.data[o+3]=Math.min(230,Math.abs(s)*260)}
+    g.putImageData(im,0,0);if(--life>0)requestAnimationFrame(run);else g.clearRect(0,0,N,N);
+  }
+  function drop(e,f){const r=a.getBoundingClientRect(),x=(e.clientX-r.left)*N/r.width|0,y=(e.clientY-r.top)*N/r.height|0;
+    for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const px=x+i,py=y+j;if(px>0&&py>0&&px<N-1&&py<N-1&&i*i+j*j<=9)u[py*N+px]+=f}
+    if(life<=0){life=100;requestAnimationFrame(run)}else life=100}
+  a.addEventListener("pointerenter",e=>drop(e,.4));a.addEventListener("pointerdown",e=>drop(e,2));
+  a.addEventListener("click",e=>{e.preventDefault();drop(e,1.5);setTimeout(()=>location.href=a.href,450)});
+}
+</script>

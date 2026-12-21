@@ -1,0 +1,12 @@
+[General]
+count=1
+rules=aqua-glass
+
+[aqua-glass]
+Description=See-through glass windows
+opacityactive=90
+opacityactiverule=2
+opacityinactive=80
+opacityinactiverule=2
+types=1
+wmclassmatch=0

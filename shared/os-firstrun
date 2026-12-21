@@ -1,0 +1,9 @@
+#!/bin/sh
+# Runs at every login; each step happens only when it should.
+[ -x /usr/local/bin/aqua-desktop ] && /usr/local/bin/aqua-desktop
+if [ ! -e "$HOME/.config/os-intro-seen" ]; then
+  mkdir -p "$HOME/.config"; touch "$HOME/.config/os-intro-seen"
+  sleep 3; os-intro
+fi
+# live session only: open setup
+if grep -qE 'boot=(casper|live)' /proc/cmdline; then exec sudo -E calamares; fi

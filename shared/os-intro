@@ -1,0 +1,3 @@
+#!/bin/sh
+# Plays the intro movie full screen. Ctrl+Q closes it early.
+exec vlc --fullscreen --play-and-exit --no-video-title-show --no-qt-privacy-ask --no-qt-error-dialogs /usr/share/os-intro/intro.mp4
