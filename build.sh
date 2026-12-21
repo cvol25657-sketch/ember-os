@@ -26,7 +26,7 @@ printf '#!/bin/sh\nexit 101\n' > "$ROOT/usr/sbin/policy-rc.d"; chmod +x "$ROOT/u
 chroot "$ROOT" apt-get update
 chroot "$ROOT" apt-get -y dist-upgrade
 chroot "$ROOT" apt-get -y install \
-  linux-generic linux-firmware casper systemd-sysv sudo locales keyboard-configuration \
+  linux-generic linux-firmware casper plymouth plymouth-theme-spinner systemd-sysv sudo locales keyboard-configuration \
   plasma-desktop plasma-workspace plasma-workspace-wayland sddm sddm-theme-breeze \
   plasma-nm plasma-pa powerdevil bluedevil kscreen kde-config-gtk-style kde-config-sddm \
   breeze breeze-gtk-theme systemsettings plasma-discover plasma-systemmonitor \
@@ -55,13 +55,16 @@ du -sx --block-size=1 "$ROOT" | cut -f1 > "$ISO/casper/filesystem.size"
 echo "Ember OS 1.0 amd64" > "$ISO/.disk/info"
 cat > "$ISO/boot/grub/grub.cfg" <<'G'
 set default=0
-set timeout=5
+set timeout_style=hidden
+set timeout=1
 insmod all_video
 menuentry "Ember OS 1.0 (live)" {
-  linux /casper/vmlinuz boot=casper ---
+  echo "Loading Ember OS. This can take a few minutes..."
+  linux /casper/vmlinuz boot=casper quiet splash ---
   initrd /casper/initrd
 }
 menuentry "Ember OS 1.0 (safe graphics)" {
+  echo "Loading Ember OS. This can take a few minutes..."
   linux /casper/vmlinuz boot=casper nomodeset ---
   initrd /casper/initrd
 }

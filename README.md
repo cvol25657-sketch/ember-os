@@ -17,7 +17,7 @@ Result: /var/tmp/ember-build/ember-os-1.0-amd64.iso
 - VirtualBox / virt-manager: new Linux (Ubuntu 64-bit) VM, 4 GB RAM, 30 GB disk, attach the ISO.
 - USB stick: write the ISO with balenaEtcher, or Rufus in DD mode. This erases the stick.
 
-The live session logs in by itself. "Install Ember OS" is on the desktop.
+The live session logs in by itself and opens the installer. Press Esc during startup for the boot menu.
 "Erase disk" wipes the chosen drive, so back up first and try a VM before real hardware.
 
 ## Make it yours
