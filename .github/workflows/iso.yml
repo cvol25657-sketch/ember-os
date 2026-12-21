@@ -1,0 +1,32 @@
+name: Build Ember OS ISO
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [build.sh, "overlay/**", .github/workflows/iso.yml]
+permissions:
+  contents: write
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin grub-common mtools
+      - name: Build the ISO
+        run: sudo bash build.sh
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /var/tmp/ember-build
+          gh release create "v1.0-build${{ github.run_number }}" \
+            ember-os-1.0-amd64.iso ember-os-1.0-amd64.iso.sha256 \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Ember OS 1.0 (build ${{ github.run_number }})" \
+            --notes "Click ember-os-1.0-amd64.iso under Assets to download. Secure Boot is not supported."

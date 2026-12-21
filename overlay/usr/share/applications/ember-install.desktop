@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install Ember OS
+Exec=sudo -E calamares
+Icon=ember
+Terminal=false
+Categories=System;

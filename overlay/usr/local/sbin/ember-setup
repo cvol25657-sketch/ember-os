@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+cat > /etc/os-release <<R
+PRETTY_NAME="Ember OS 1.0"
+NAME="Ember OS"
+VERSION_ID="1.0"
+VERSION="1.0 (Spark)"
+VERSION_CODENAME=noble
+UBUNTU_CODENAME=noble
+ID=ember
+ID_LIKE="ubuntu debian"
+LOGO=ember
+R
+printf 'Ember OS 1.0 \\n \\l\n\n' > /etc/issue
+echo ember > /etc/hostname
+install -D -m644 /etc/calamares/branding/ember/logo.png /usr/share/pixmaps/ember.png
+for f in /usr/share/plasma/look-and-feel/org.kde.breeze*/contents/defaults; do
+  [ -f "$f" ] || continue
+  if grep -q '^\[Wallpaper\]' "$f"; then sed -i '/^\[Wallpaper\]/,/^\[[^W]/ s/^Image=.*/Image=Ember/' "$f"
+  else printf '\n[Wallpaper]\nImage=Ember\n' >> "$f"; fi
+done
+printf '[General]\nbackground=/usr/share/wallpapers/Ember/contents/images/2560x1440.png\ntype=image\n' > /usr/share/sddm/themes/breeze/theme.conf.user
+locale-gen en_US.UTF-8
+update-locale LANG=en_US.UTF-8
+mkdir -p /etc/netplan
+printf 'network:\n  version: 2\n  renderer: NetworkManager\n' > /etc/netplan/01-network-manager.yaml
+chmod 600 /etc/netplan/01-network-manager.yaml
+systemctl enable NetworkManager sddm
+systemctl set-default graphical.target
+install -D -m755 /usr/share/applications/ember-install.desktop /etc/skel/Desktop/ember-install.desktop
