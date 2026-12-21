@@ -1,0 +1,40 @@
+name: Build Lion Linux ISO
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["lion/**", .github/workflows/lion.yml]
+permissions:
+  contents: write
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin grub-common mtools
+      - name: Build the ISO
+        run: sudo bash lion/build.sh
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /var/tmp/lion-build
+          ISO=lion-linux-1.0-amd64.iso
+          FILES="$ISO.sha256 $GITHUB_WORKSPACE/lion/Lion-Launcher.bat"
+          if [ "$(stat -c%s $ISO)" -lt 2140000000 ]; then
+            FILES="$ISO $FILES"
+          else
+            split -d -a 1 -b 1500000000 "$ISO" "$ISO.part"
+            FILES="$ISO.part* $FILES $GITHUB_WORKSPACE/lion/join-iso.bat"
+          fi
+          ls -l $FILES
+          gh release create "lion-1.0-build${{ github.run_number }}" $FILES \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Lion Linux 1.0 (build ${{ github.run_number }})" \
+            --notes "Download the .iso under Assets. If it is in parts, download all parts and join-iso.bat into one folder and run join-iso.bat. Secure Boot is not supported."

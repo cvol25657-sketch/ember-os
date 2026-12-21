@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install Lion Linux
+Exec=sudo -E calamares
+Icon=lion-logo
+Terminal=false
+Categories=System;

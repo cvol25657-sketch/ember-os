@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Lion Linux Setup
+Exec=sh -c "grep -q boot=casper /proc/cmdline && exec sudo -E calamares"
+Icon=lion-logo
+X-GNOME-Autostart-enabled=true
