@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Evalve Linux Setup
+Exec=sh -c "grep -q boot=casper /proc/cmdline && exec sudo -E calamares"
+Icon=evalve-logo
+X-GNOME-Autostart-enabled=true

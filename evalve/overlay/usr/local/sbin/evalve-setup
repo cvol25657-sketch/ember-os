@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+cat > /etc/os-release <<R
+PRETTY_NAME="Evalve Linux 1.0"
+NAME="Evalve Linux"
+VERSION_ID="1.0"
+VERSION="1.0 (Spark)"
+VERSION_CODENAME=noble
+UBUNTU_CODENAME=noble
+ID=evalve
+ID_LIKE="linuxmint ubuntu debian"
+LOGO=evalve-logo
+R
+printf 'Evalve Linux 1.0 \\n \\l\n\n' > /etc/issue
+echo evalve > /etc/hostname
+install -D -m644 /usr/share/pixmaps/evalve-logo.png /usr/share/icons/hicolor/256x256/apps/evalve-logo.png
+glib-compile-schemas /usr/share/glib-2.0/schemas
+echo /usr/sbin/lightdm > /etc/X11/default-display-manager
+locale-gen en_US.UTF-8
+update-locale LANG=en_US.UTF-8
+mkdir -p /etc/netplan
+printf 'network:\n  version: 2\n  renderer: NetworkManager\n' > /etc/netplan/01-network-manager.yaml
+chmod 600 /etc/netplan/01-network-manager.yaml
+systemctl enable NetworkManager lightdm
+systemctl set-default graphical.target
+if [ -f /usr/share/applications/virt-manager.desktop ]; then
+  sed -i 's/^Name=Virtual Machine Manager/Name=Evalve VM Manager (like VMware)/' /usr/share/applications/virt-manager.desktop
+  install -D -m755 /usr/share/applications/virt-manager.desktop /etc/skel/Desktop/virt-manager.desktop
+fi
+install -D -m755 /usr/share/applications/evalve-install.desktop /etc/skel/Desktop/evalve-install.desktop
+find /usr/share/locale -mindepth 1 -maxdepth 1 -type d ! -name 'en*' -exec rm -rf {} +

@@ -1,0 +1,15 @@
+[org.cinnamon.desktop.background]
+picture-uri='file:///usr/share/backgrounds/evalve/evalve.png'
+picture-options='zoom'
+[org.cinnamon.desktop.interface]
+gtk-theme='Mint-Y-Dark-Aqua'
+icon-theme='Mint-Y-Aqua'
+[org.cinnamon.theme]
+name='Mint-Y-Dark-Aqua'
+[org.cinnamon.desktop.wm.preferences]
+theme='Mint-Y-Dark-Aqua'
+[org.cinnamon.desktop.screensaver]
+lock-enabled=false
+[org.cinnamon.settings-daemon.plugins.power]
+sleep-display-ac=0
+sleep-inactive-ac-timeout=0

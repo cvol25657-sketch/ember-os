@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install Evalve Linux
+Exec=sudo -E calamares
+Icon=evalve-logo
+Terminal=false
+Categories=System;
