@@ -61,3 +61,13 @@ dconf update
 # remove Linux Mint wallpapers and their picker entries
 find /usr/share/backgrounds -mindepth 1 -maxdepth 1 -iname '*mint*' -exec rm -rf {} +
 find /usr/share/cinnamon-background-properties -iname '*mint*' -delete 2>/dev/null || true
+
+# --- start menu button: replace the Linux Mint logo ---
+B64=$(base64 -w0 /usr/share/pixmaps/evalve-menu.png)
+mk() { printf '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64"><image width="64" height="64" xlink:href="data:image/png;base64,%s"/></svg>' "$B64" > "$1"; }
+find /usr/share -type f \( -iname '*linuxmint-logo*.svg' -o \( -name 'menu.svg' -path '*cinnamon*' \) \) | while read -r f; do mk "$f"; done
+find /usr/share -type f -iname '*linuxmint-logo*.png' | while read -r f; do cp /usr/share/pixmaps/evalve-menu.png "$f"; done
+for i in 0 1 2 3; do
+  d=/etc/skel/.config/cinnamon/spices/menu@cinnamon.org; mkdir -p $d
+  printf '{"menu-icon-custom":{"value":true},"menu-icon":{"value":"/usr/share/pixmaps/evalve-menu.png"},"menu-label":{"value":""}}\n' > $d/$i.json
+done

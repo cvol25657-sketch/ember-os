@@ -58,6 +58,7 @@ def badge(S):
     b.alpha_composite(emblem(int(S * .82)), (int(S * .09), int(S * .09)))
     return b
 
+emblem(128).save("overlay/usr/share/pixmaps/evalve-menu.png")
 logo = badge(512).resize((256, 256), Image.LANCZOS)
 logo.save("overlay/usr/share/pixmaps/evalve-logo.png")
 logo.save("overlay/etc/calamares/branding/evalve/logo.png")
