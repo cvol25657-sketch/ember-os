@@ -55,7 +55,7 @@ sh_ apt-get -y install \
   grub-pc-bin grub-efi-amd64-bin grub2-common efibootmgr \
   fonts-noto-core fonts-noto-color-emoji fonts-hack curl nano git htop \
   virt-manager qemu-system-x86 qemu-utils libvirt-daemon-system libvirt-clients ovmf dnsmasq-base \
-  flatpak gnome-software gnome-software-plugin-flatpak \
+  dconf-cli flatpak gnome-software gnome-software-plugin-flatpak \
   vlc transmission-gtk libreoffice-writer libreoffice-calc libreoffice-gtk3
 
 # --- Mint extras: nice to have, skipped if unavailable ---

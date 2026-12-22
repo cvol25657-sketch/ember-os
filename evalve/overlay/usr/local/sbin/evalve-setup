@@ -41,3 +41,23 @@ fi
 [ -f /usr/share/applications/mintinstall.desktop ] && echo 'NoDisplay=true' >> /usr/share/applications/mintinstall.desktop || true
 # firmware for server network cards and phone chips that PCs do not use (keeps the ISO under 2 GB)
 for d in netronome mellanox liquidio cavium qed bnx2x bnx2 cxgb4 myri10ge qcom; do rm -rf /lib/firmware/$d /usr/lib/firmware/$d; done
+
+# --- force the Evalve look system-wide (beats any Mint default) ---
+mkdir -p /etc/dconf/profile /etc/dconf/db/local.d
+printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
+cat > /etc/dconf/db/local.d/00-evalve <<'D'
+[org/cinnamon/desktop/background]
+picture-uri='file:///usr/share/backgrounds/evalve/evalve.png'
+picture-options='zoom'
+[org/cinnamon/desktop/interface]
+gtk-theme='Mint-Y-Dark-Aqua'
+icon-theme='Mint-Y-Aqua'
+[org/cinnamon/theme]
+name='Mint-Y-Dark-Aqua'
+[org/cinnamon]
+favorite-apps=['firefox.desktop', 'org.gnome.Software.desktop', 'nemo.desktop', 'gnome-terminal.desktop', 'virt-manager.desktop']
+D
+dconf update
+# remove Linux Mint wallpapers and their picker entries
+find /usr/share/backgrounds -mindepth 1 -maxdepth 1 -iname '*mint*' -exec rm -rf {} +
+find /usr/share/cinnamon-background-properties -iname '*mint*' -delete 2>/dev/null || true

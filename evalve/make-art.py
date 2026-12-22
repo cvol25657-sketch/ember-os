@@ -79,22 +79,10 @@ for i in range(46):
         pts.append((x, y))
     wd.line(pts, fill=c, width=2)
 im = ImageChops.screen(im, waves.filter(ImageFilter.GaussianBlur(1.2)))
-em = emblem(760)
-halo = Image.new("RGB", (W, H)); ImageDraw.Draw(halo).ellipse([W * .70 - 420, H * .42 - 420, W * .70 + 420, H * .42 + 420], fill=(40, 70, 170))
-im = ImageChops.screen(im, halo.filter(ImageFilter.GaussianBlur(160)))
-im = im.convert("RGBA"); im.alpha_composite(em, (int(W * .70) - 380, int(H * .42) - 380)); im = im.convert("RGB")
 random.seed(5)
 sp = Image.new("RGB", (W, H)); sd = ImageDraw.Draw(sp)
 for _ in range(220):
     x = random.uniform(0, W); y = random.uniform(0, H * .7); r = random.uniform(.7, 2.4)
     sd.ellipse([x - r, y - r, x + r, y + r], fill=random.choice([(170, 220, 255), (200, 170, 255)]))
 im = ImageChops.screen(im, sp.filter(ImageFilter.GaussianBlur(1.2)))
-try:
-    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 110)
-    f2 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 40)
-    dd = ImageDraw.Draw(im)
-    dd.text((170, 330), "EVALVE LINUX", font=f, fill=(150, 225, 250))
-    dd.text((176, 460), "Evolve your desktop.", font=f2, fill=(190, 180, 240))
-except Exception:
-    pass
 im.save("overlay/usr/share/backgrounds/evalve/evalve.png", optimize=True)
