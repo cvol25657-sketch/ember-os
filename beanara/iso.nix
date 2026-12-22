@@ -99,7 +99,6 @@ in
     enable = true;
     background = wall;
   };
-  virtualisation.virtualbox.guest.enable = true;
 
   # Beanara wallpaper and start menu logo for the live user
   systemd.tmpfiles.rules = [
