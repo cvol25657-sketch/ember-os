@@ -89,6 +89,7 @@ in
   isoImage.prependToMenuLabel = "Beanara Linux - ";
   isoImage.squashfsCompression = "xz -Xdict-size 100%";
   boot.loader.timeout = lib.mkForce 1;
+  boot.supportedFilesystems.zfs = lib.mkForce false;
   boot.kernelParams = [ "quiet" "loglevel=3" ];
 
   # --- desktop ---
@@ -110,6 +111,6 @@ in
   # --- apps ---
   programs.firefox.enable = true;
   environment.systemPackages = with pkgs; [
-    icons vlc gparted keepassxc galculator git htop file-roller
+    icons gparted galculator git htop
   ];
 }
