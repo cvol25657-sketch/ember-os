@@ -21,7 +21,7 @@ jobs:
         run: |
           nix-build '<nixpkgs/nixos>' -A config.system.build.isoImage -I nixos-config=beanara/iso.nix -o result
           mkdir -p /var/tmp/beanara-build
-          cp result/iso/beanara-linux-1.0-x86_64.iso /var/tmp/beanara-build/
+          cp result/iso/*.iso /var/tmp/beanara-build/beanara-linux-1.0-x86_64.iso
           cd /var/tmp/beanara-build && sha256sum beanara-linux-1.0-x86_64.iso > beanara-linux-1.0-x86_64.iso.sha256 && ls -l
       - name: Publish the release
         env:
